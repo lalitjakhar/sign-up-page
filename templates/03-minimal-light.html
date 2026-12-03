@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Minimal Light Auth</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    min-height: 100vh; display: flex; align-items: center; justify-content: center;
+    background: #fafafa; font-family: "Segoe UI", system-ui, sans-serif; color: #111;
+  }
+  .wrap { width: 340px; }
+  .logo { width: 40px; height: 40px; border-radius: 10px; background: #111; margin-bottom: 28px; }
+  h2 { font-size: 26px; font-weight: 600; letter-spacing: -.5px; margin-bottom: 6px; }
+  .sub { font-size: 14px; color: #777; margin-bottom: 32px; }
+  .sub button { background: none; border: 0; color: #111; font-weight: 600; cursor: pointer; text-decoration: underline; }
+  .field { margin-bottom: 20px; }
+  .field label { display: block; font-size: 12px; color: #555; margin-bottom: 6px; text-transform: uppercase; letter-spacing: .6px; }
+  .field input {
+    width: 100%; padding: 10px 0; border: 0; border-bottom: 1px solid #ccc; background: transparent;
+    font-size: 15px; outline: none; transition: border-color .2s;
+  }
+  .field input:focus { border-bottom-color: #111; }
+  .meta { display: flex; justify-content: space-between; font-size: 13px; color: #777; margin-bottom: 28px; }
+  .meta a { color: #111; }
+  .btn {
+    width: 100%; padding: 14px; border: 0; border-radius: 6px; background: #111; color: #fff;
+    font-size: 15px; cursor: pointer; transition: opacity .2s;
+  }
+  .btn:hover { opacity: .85; }
+  .divider { display: flex; align-items: center; gap: 12px; margin: 26px 0; font-size: 12px; color: #aaa; }
+  .divider::before, .divider::after { content: ""; flex: 1; height: 1px; background: #e5e5e5; }
+  .social { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .social button {
+    padding: 11px; border: 1px solid #e0e0e0; background: #fff; border-radius: 6px;
+    cursor: pointer; font-size: 14px;
+  }
+  [hidden] { display: none; }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="logo"></div>
+
+    <form data-panel="signin">
+      <h2>Sign in</h2>
+      <p class="sub">New here? <button type="button" data-tab="signup">Create an account</button></p>
+      <div class="field"><label for="e1">Email</label><input id="e1" type="email" required /></div>
+      <div class="field"><label for="p1">Password</label><input id="p1" type="password" required /></div>
+      <div class="meta"><span>&nbsp;</span><a href="#">Forgot password?</a></div>
+      <button class="btn" type="submit">Continue</button>
+      <div class="divider">or</div>
+      <div class="social"><button type="button">Google</button><button type="button">GitHub</button></div>
+    </form>
+
+    <form data-panel="signup" hidden>
+      <h2>Create account</h2>
+      <p class="sub">Already have one? <button type="button" data-tab="signin">Sign in</button></p>
+      <div class="field"><label for="n2">Name</label><input id="n2" type="text" required /></div>
+      <div class="field"><label for="e2">Email</label><input id="e2" type="email" required /></div>
+      <div class="field"><label for="p2">Password</label><input id="p2" type="password" minlength="8" required /></div>
+      <button class="btn" type="submit">Create account</button>
+    </form>
+  </div>
+
+  <script>
+    const panels = document.querySelectorAll('[data-panel]');
+    function show(t) { panels.forEach(p => p.hidden = p.dataset.panel !== t); }
+    document.querySelectorAll('[data-tab]').forEach(b => b.addEventListener('click', () => show(b.dataset.tab)));
+    document.querySelectorAll('form').forEach(f => f.addEventListener('submit', e => {
+      e.preventDefault(); alert('Demo only: connect this form to your backend.');
+    }));
+  </script>
+</body>
+</html>

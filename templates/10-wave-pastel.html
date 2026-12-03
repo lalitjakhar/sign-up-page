@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Wave Pastel Auth</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    min-height: 100vh; display: flex; align-items: center; justify-content: center;
+    background: #fdf6ec; font-family: "Segoe UI", system-ui, sans-serif; color: #3d3d5c;
+  }
+  .card {
+    width: 380px; background: #fff; border-radius: 28px; overflow: hidden;
+    box-shadow: 0 14px 40px rgba(120,100,160,.15);
+  }
+  .header {
+    position: relative; height: 150px; background: linear-gradient(135deg, #ffb3c7, #c3b1ff);
+    display: flex; align-items: flex-end; padding: 0 30px 0; color: #fff;
+  }
+  .header svg { position: absolute; bottom: -1px; left: 0; width: 100%; }
+  .header h1 { font-size: 26px; position: relative; z-index: 1; margin-bottom: 18px; }
+  .content { padding: 26px 30px 32px; }
+  .tabs { display: flex; gap: 8px; margin-bottom: 22px; }
+  .tabs button {
+    flex: 1; padding: 10px; border: 2px solid #efe6ff; border-radius: 999px; background: #fff;
+    color: #8f85b0; font-weight: 600; cursor: pointer; transition: .25s;
+  }
+  .tabs button.active { background: #c3b1ff; border-color: #c3b1ff; color: #fff; }
+  label { display: block; font-size: 13px; margin: 14px 0 6px 4px; color: #6d6790; }
+  input {
+    width: 100%; padding: 12px 16px; border: 2px solid #f3eefc; border-radius: 16px; background: #faf8ff;
+    font-size: 14px; outline: none; transition: border-color .2s;
+  }
+  input:focus { border-color: #c3b1ff; }
+  .btn {
+    width: 100%; margin-top: 22px; padding: 14px; border: 0; border-radius: 16px; cursor: pointer;
+    background: linear-gradient(90deg, #ffb3c7, #c3b1ff); color: #fff; font-weight: 700; font-size: 15px;
+  }
+  .btn:hover { filter: brightness(1.05); }
+  .meta { text-align: center; font-size: 13px; margin-top: 18px; color: #8f85b0; }
+  .meta a { color: #9b7fe0; font-weight: 600; text-decoration: none; }
+  [hidden] { display: none; }
+</style>
+</head>
+<body>
+  <div class="card">
+    <div class="header">
+      <h1 id="title">Hi there!</h1>
+      <svg viewBox="0 0 380 40" preserveAspectRatio="none" height="40">
+        <path d="M0,20 C90,50 290,0 380,25 L380,40 L0,40 Z" fill="#fff"/>
+      </svg>
+    </div>
+
+    <div class="content">
+      <div class="tabs">
+        <button class="active" data-tab="signin">Sign in</button>
+        <button data-tab="signup">Sign up</button>
+      </div>
+
+      <form data-panel="signin">
+        <label for="p1">Email</label>
+        <input id="p1" type="email" required />
+        <label for="p2">Password</label>
+        <input id="p2" type="password" required />
+        <button class="btn" type="submit">Let's go</button>
+        <p class="meta"><a href="#">Forgot password?</a></p>
+      </form>
+
+      <form data-panel="signup" hidden>
+        <label for="q1">Name</label>
+        <input id="q1" type="text" required />
+        <label for="q2">Email</label>
+        <input id="q2" type="email" required />
+        <label for="q3">Password</label>
+        <input id="q3" type="password" minlength="8" required />
+        <button class="btn" type="submit">Join the fun</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const tabs = document.querySelectorAll('[data-tab]');
+    const panels = document.querySelectorAll('[data-panel]');
+    const title = document.getElementById('title');
+    function show(t) {
+      tabs.forEach(b => b.classList.toggle('active', b.dataset.tab === t));
+      panels.forEach(p => p.hidden = p.dataset.panel !== t);
+      title.textContent = t === 'signin' ? 'Hi there!' : 'Nice to meet you!';
+    }
+    tabs.forEach(b => b.addEventListener('click', () => show(b.dataset.tab)));
+    document.querySelectorAll('form').forEach(f => f.addEventListener('submit', e => {
+      e.preventDefault(); alert('Demo only: connect this form to your backend.');
+    }));
+  </script>
+</body>
+</html>

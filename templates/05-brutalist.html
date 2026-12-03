@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Brutalist Auth</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    min-height: 100vh; display: flex; align-items: center; justify-content: center;
+    background: #ffe600; font-family: "Arial Black", Arial, sans-serif; color: #000; padding: 20px;
+  }
+  .card {
+    width: 400px; background: #fff; border: 4px solid #000; box-shadow: 10px 10px 0 #000; padding: 32px;
+  }
+  .tabs { display: grid; grid-template-columns: 1fr 1fr; border: 4px solid #000; margin-bottom: 28px; }
+  .tabs button {
+    padding: 12px; border: 0; background: #fff; font-family: inherit; font-size: 15px;
+    text-transform: uppercase; cursor: pointer;
+  }
+  .tabs button + button { border-left: 4px solid #000; }
+  .tabs button.active { background: #000; color: #ffe600; }
+  h2 { font-size: 32px; text-transform: uppercase; line-height: 1; margin-bottom: 22px; }
+  label { display: block; font-size: 12px; text-transform: uppercase; margin: 14px 0 6px; }
+  input {
+    width: 100%; padding: 12px; border: 3px solid #000; font-size: 15px; font-family: inherit; outline: none;
+  }
+  input:focus { background: #ffe600; }
+  .btn {
+    width: 100%; margin-top: 24px; padding: 16px; border: 4px solid #000; background: #ff4d4d; color: #000;
+    font-family: inherit; font-size: 18px; text-transform: uppercase; cursor: pointer;
+    box-shadow: 6px 6px 0 #000; transition: transform .08s, box-shadow .08s;
+  }
+  .btn:hover { transform: translate(3px,3px); box-shadow: 3px 3px 0 #000; }
+  .small { font-size: 12px; margin-top: 18px; font-weight: bold; }
+  .small a { color: #000; }
+  [hidden] { display: none; }
+</style>
+</head>
+<body>
+  <div class="card">
+    <div class="tabs">
+      <button class="active" data-tab="signin">Log in</button>
+      <button data-tab="signup">Join</button>
+    </div>
+
+    <form data-panel="signin">
+      <h2>Log<br>in.</h2>
+      <label for="x1">Email</label>
+      <input id="x1" type="email" required />
+      <label for="x2">Password</label>
+      <input id="x2" type="password" required />
+      <button class="btn" type="submit">Go &rarr;</button>
+      <p class="small"><a href="#">Forgot it?</a></p>
+    </form>
+
+    <form data-panel="signup" hidden>
+      <h2>Join<br>up.</h2>
+      <label for="y1">Name</label>
+      <input id="y1" type="text" required />
+      <label for="y2">Email</label>
+      <input id="y2" type="email" required />
+      <label for="y3">Password</label>
+      <input id="y3" type="password" minlength="8" required />
+      <button class="btn" type="submit">Create &rarr;</button>
+    </form>
+  </div>
+
+  <script>
+    const tabs = document.querySelectorAll('[data-tab]');
+    const panels = document.querySelectorAll('[data-panel]');
+    function show(t) {
+      tabs.forEach(b => b.classList.toggle('active', b.dataset.tab === t));
+      panels.forEach(p => p.hidden = p.dataset.panel !== t);
+    }
+    tabs.forEach(b => b.addEventListener('click', () => show(b.dataset.tab)));
+    document.querySelectorAll('form').forEach(f => f.addEventListener('submit', e => {
+      e.preventDefault(); alert('Demo only: connect this form to your backend.');
+    }));
+  </script>
+</body>
+</html>

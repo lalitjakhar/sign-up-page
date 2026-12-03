@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Glassmorphism Auth</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    min-height: 100vh; display: flex; align-items: center; justify-content: center;
+    font-family: "Segoe UI", system-ui, sans-serif;
+    background: linear-gradient(135deg, #667eea, #764ba2 50%, #f093fb);
+    position: relative; overflow: hidden;
+  }
+  .blob { position: absolute; border-radius: 50%; filter: blur(60px); opacity: .7; }
+  .blob.a { width: 300px; height: 300px; background: #ffb86c; top: -60px; left: -60px; }
+  .blob.b { width: 350px; height: 350px; background: #50fa7b; bottom: -80px; right: -80px; }
+  .card {
+    position: relative; width: 380px; padding: 40px 36px; border-radius: 24px;
+    background: rgba(255,255,255,.15); backdrop-filter: blur(18px);
+    border: 1px solid rgba(255,255,255,.35); box-shadow: 0 8px 32px rgba(0,0,0,.2);
+    color: #fff;
+  }
+  .tabs { display: flex; background: rgba(255,255,255,.2); border-radius: 14px; padding: 4px; margin-bottom: 28px; }
+  .tabs button {
+    flex: 1; padding: 10px; border: 0; border-radius: 10px; background: transparent;
+    color: #fff; font-weight: 600; cursor: pointer; transition: .3s;
+  }
+  .tabs button.active { background: #fff; color: #5b4bc4; }
+  h2 { font-size: 26px; margin-bottom: 6px; }
+  .sub { font-size: 14px; opacity: .85; margin-bottom: 24px; }
+  label { display: block; font-size: 13px; margin: 14px 0 6px; }
+  input {
+    width: 100%; padding: 12px 14px; border-radius: 12px; border: 1px solid rgba(255,255,255,.4);
+    background: rgba(255,255,255,.2); color: #fff; font-size: 14px; outline: none;
+  }
+  input::placeholder { color: rgba(255,255,255,.7); }
+  input:focus { border-color: #fff; background: rgba(255,255,255,.3); }
+  .row { display: flex; justify-content: space-between; font-size: 13px; margin-top: 14px; }
+  .row a { color: #fff; text-decoration: underline; }
+  .submit {
+    width: 100%; margin-top: 24px; padding: 13px; border: 0; border-radius: 12px;
+    background: #fff; color: #5b4bc4; font-weight: 700; font-size: 15px; cursor: pointer;
+    transition: transform .2s;
+  }
+  .submit:hover { transform: translateY(-2px); }
+  [hidden] { display: none; }
+</style>
+</head>
+<body>
+  <div class="blob a"></div>
+  <div class="blob b"></div>
+
+  <div class="card">
+    <div class="tabs">
+      <button class="active" data-tab="signin">Sign In</button>
+      <button data-tab="signup">Sign Up</button>
+    </div>
+
+    <form data-panel="signin">
+      <h2>Welcome back</h2>
+      <p class="sub">Glad to see you again.</p>
+      <label for="li-email">Email</label>
+      <input id="li-email" type="email" placeholder="you@example.com" required />
+      <label for="li-pass">Password</label>
+      <input id="li-pass" type="password" placeholder="••••••••" required />
+      <div class="row"><label><input type="checkbox" style="width:auto"> Remember me</label><a href="#">Forgot?</a></div>
+      <button class="submit" type="submit">Sign In</button>
+    </form>
+
+    <form data-panel="signup" hidden>
+      <h2>Create account</h2>
+      <p class="sub">It only takes a minute.</p>
+      <label for="su-name">Full name</label>
+      <input id="su-name" type="text" placeholder="Jane Doe" required />
+      <label for="su-email">Email</label>
+      <input id="su-email" type="email" placeholder="you@example.com" required />
+      <label for="su-pass">Password</label>
+      <input id="su-pass" type="password" placeholder="At least 8 characters" minlength="8" required />
+      <button class="submit" type="submit">Create Account</button>
+    </form>
+  </div>
+
+  <script>
+    const tabs = document.querySelectorAll('[data-tab]');
+    const panels = document.querySelectorAll('[data-panel]');
+    function show(t) {
+      tabs.forEach(b => b.classList.toggle('active', b.dataset.tab === t));
+      panels.forEach(p => p.hidden = p.dataset.panel !== t);
+    }
+    tabs.forEach(b => b.addEventListener('click', () => show(b.dataset.tab)));
+    document.querySelectorAll('form').forEach(f => f.addEventListener('submit', e => {
+      e.preventDefault(); alert('Demo only: connect this form to your backend.');
+    }));
+  </script>
+</body>
+</html>

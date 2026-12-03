@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Modal Overlay Auth</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    min-height: 100vh; font-family: "Segoe UI", system-ui, sans-serif;
+    background: linear-gradient(135deg, #1e3c72, #2a5298); color: #fff;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .page-text { text-align: center; opacity: .8; }
+  .page-text h1 { font-size: 42px; margin-bottom: 10px; }
+  .open {
+    margin-top: 24px; padding: 13px 28px; border: 0; border-radius: 10px; background: #fff; color: #1e3c72;
+    font-weight: 700; cursor: pointer; font-size: 15px;
+  }
+  .overlay {
+    position: fixed; inset: 0; background: rgba(10,20,40,.6); backdrop-filter: blur(6px);
+    display: none; align-items: center; justify-content: center; padding: 20px;
+  }
+  .overlay.open { display: flex; }
+  .modal {
+    width: 400px; max-width: 100%; background: #fff; color: #222; border-radius: 16px; padding: 36px 32px;
+    position: relative; box-shadow: 0 30px 60px rgba(0,0,0,.35); animation: pop .3s ease;
+  }
+  @keyframes pop { from { transform: scale(.92); opacity: 0; } to { transform: none; opacity: 1; } }
+  .close {
+    position: absolute; top: 14px; right: 16px; background: none; border: 0; font-size: 22px;
+    color: #888; cursor: pointer;
+  }
+  .tabs { display: flex; background: #f1f4f9; border-radius: 10px; padding: 4px; margin-bottom: 24px; }
+  .tabs button {
+    flex: 1; padding: 9px; border: 0; background: transparent; border-radius: 8px; cursor: pointer;
+    color: #667; font-weight: 600;
+  }
+  .tabs button.active { background: #fff; color: #1e3c72; box-shadow: 0 2px 6px rgba(0,0,0,.1); }
+  h2 { font-size: 22px; margin-bottom: 18px; }
+  label { display: block; font-size: 13px; margin: 12px 0 6px; color: #444; }
+  input {
+    width: 100%; padding: 11px 13px; border: 1px solid #d6dce6; border-radius: 8px; font-size: 14px; outline: none;
+  }
+  input:focus { border-color: #2a5298; }
+  .btn {
+    width: 100%; margin-top: 22px; padding: 13px; border: 0; border-radius: 8px; background: #2a5298;
+    color: #fff; font-weight: 600; cursor: pointer; font-size: 15px;
+  }
+  .btn:hover { background: #1e3c72; }
+  .meta { font-size: 13px; text-align: center; margin-top: 16px; color: #666; }
+  .meta a { color: #2a5298; }
+  [hidden] { display: none; }
+</style>
+</head>
+<body>
+  <div class="page-text">
+    <h1>Your App</h1>
+    <p>Click below to access your account.</p>
+    <button class="open" id="openBtn">Sign in / Sign up</button>
+  </div>
+
+  <div class="overlay" id="overlay">
+    <div class="modal" role="dialog" aria-modal="true">
+      <button class="close" id="closeBtn" aria-label="Close">&times;</button>
+      <div class="tabs">
+        <button class="active" data-tab="signin">Sign in</button>
+        <button data-tab="signup">Sign up</button>
+      </div>
+
+      <form data-panel="signin">
+        <h2>Sign in to continue</h2>
+        <label for="a1">Email</label>
+        <input id="a1" type="email" required />
+        <label for="a2">Password</label>
+        <input id="a2" type="password" required />
+        <button class="btn" type="submit">Sign in</button>
+        <p class="meta"><a href="#">Forgot password?</a></p>
+      </form>
+
+      <form data-panel="signup" hidden>
+        <h2>Create an account</h2>
+        <label for="b1">Name</label>
+        <input id="b1" type="text" required />
+        <label for="b2">Email</label>
+        <input id="b2" type="email" required />
+        <label for="b3">Password</label>
+        <input id="b3" type="password" minlength="8" required />
+        <button class="btn" type="submit">Sign up</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const overlay = document.getElementById('overlay');
+    document.getElementById('openBtn').addEventListener('click', () => overlay.classList.add('open'));
+    document.getElementById('closeBtn').addEventListener('click', () => overlay.classList.remove('open'));
+    overlay.addEventListener('click', e => { if (e.target === overlay) overlay.classList.remove('open'); });
+    const tabs = document.querySelectorAll('[data-tab]');
+    const panels = document.querySelectorAll('[data-panel]');
+    function show(t) {
+      tabs.forEach(b => b.classList.toggle('active', b.dataset.tab === t));
+      panels.forEach(p => p.hidden = p.dataset.panel !== t);
+    }
+    tabs.forEach(b => b.addEventListener('click', () => show(b.dataset.tab)));
+    document.querySelectorAll('form').forEach(f => f.addEventListener('submit', e => {
+      e.preventDefault(); alert('Demo only: connect this form to your backend.');
+    }));
+  </script>
+</body>
+</html>

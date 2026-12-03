@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Neumorphism Auth</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  :root { --bg: #e0e5ec; --shadow-dark: #a3b1c6; --shadow-light: #ffffff; }
+  body {
+    min-height: 100vh; display: flex; align-items: center; justify-content: center;
+    background: var(--bg); font-family: "Segoe UI", system-ui, sans-serif; color: #44476a;
+  }
+  .card {
+    width: 380px; padding: 40px 34px; border-radius: 30px; background: var(--bg);
+    box-shadow: 9px 9px 16px var(--shadow-dark), -9px -9px 16px var(--shadow-light);
+  }
+  .switch {
+    display: flex; gap: 14px; padding: 8px; border-radius: 18px; margin-bottom: 30px;
+    box-shadow: inset 5px 5px 10px var(--shadow-dark), inset -5px -5px 10px var(--shadow-light);
+  }
+  .switch button {
+    flex: 1; padding: 12px; border: 0; border-radius: 12px; background: transparent;
+    color: #6b6f8c; font-weight: 600; cursor: pointer; transition: .25s;
+  }
+  .switch button.active {
+    background: var(--bg); color: #44476a;
+    box-shadow: 5px 5px 10px var(--shadow-dark), -5px -5px 10px var(--shadow-light);
+  }
+  h2 { font-size: 24px; margin-bottom: 22px; }
+  label { display: block; font-size: 13px; margin: 0 0 8px 6px; }
+  input {
+    width: 100%; padding: 14px 18px; border: 0; border-radius: 14px; background: var(--bg);
+    color: #44476a; font-size: 14px; margin-bottom: 20px; outline: none;
+    box-shadow: inset 5px 5px 10px var(--shadow-dark), inset -5px -5px 10px var(--shadow-light);
+  }
+  input:focus { box-shadow: inset 2px 2px 5px var(--shadow-dark), inset -2px -2px 5px var(--shadow-light); }
+  .btn {
+    width: 100%; padding: 15px; border: 0; border-radius: 14px; background: var(--bg); color: #5a5fe0;
+    font-weight: 700; font-size: 15px; cursor: pointer; margin-top: 8px;
+    box-shadow: 6px 6px 12px var(--shadow-dark), -6px -6px 12px var(--shadow-light);
+  }
+  .btn:active {
+    box-shadow: inset 4px 4px 8px var(--shadow-dark), inset -4px -4px 8px var(--shadow-light);
+  }
+  .link { display: block; text-align: center; margin-top: 22px; font-size: 13px; color: #5a5fe0; text-decoration: none; }
+  [hidden] { display: none; }
+</style>
+</head>
+<body>
+  <div class="card">
+    <div class="switch">
+      <button class="active" data-tab="signin">Sign In</button>
+      <button data-tab="signup">Sign Up</button>
+    </div>
+
+    <form data-panel="signin">
+      <h2>Welcome back</h2>
+      <label for="n1">Email</label>
+      <input id="n1" type="email" required />
+      <label for="n2">Password</label>
+      <input id="n2" type="password" required />
+      <button class="btn" type="submit">Sign In</button>
+      <a class="link" href="#">Forgot password?</a>
+    </form>
+
+    <form data-panel="signup" hidden>
+      <h2>Create account</h2>
+      <label for="m1">Name</label>
+      <input id="m1" type="text" required />
+      <label for="m2">Email</label>
+      <input id="m2" type="email" required />
+      <label for="m3">Password</label>
+      <input id="m3" type="password" minlength="8" required />
+      <button class="btn" type="submit">Sign Up</button>
+    </form>
+  </div>
+
+  <script>
+    const tabs = document.querySelectorAll('[data-tab]');
+    const panels = document.querySelectorAll('[data-panel]');
+    function show(t) {
+      tabs.forEach(b => b.classList.toggle('active', b.dataset.tab === t));
+      panels.forEach(p => p.hidden = p.dataset.panel !== t);
+    }
+    tabs.forEach(b => b.addEventListener('click', () => show(b.dataset.tab)));
+    document.querySelectorAll('form').forEach(f => f.addEventListener('submit', e => {
+      e.preventDefault(); alert('Demo only: connect this form to your backend.');
+    }));
+  </script>
+</body>
+</html>

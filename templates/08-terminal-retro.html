@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Terminal Retro Auth</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    min-height: 100vh; display: flex; align-items: center; justify-content: center;
+    background: #000; color: #33ff66; font-family: "Consolas", "Courier New", monospace;
+  }
+  body::after {
+    content: ""; position: fixed; inset: 0; pointer-events: none;
+    background: repeating-linear-gradient(0deg, rgba(0,0,0,.25) 0 1px, transparent 1px 3px);
+  }
+  .term {
+    width: 420px; border: 1px solid #33ff66; padding: 0; box-shadow: 0 0 24px rgba(51,255,102,.25);
+  }
+  .bar { background: #33ff66; color: #000; padding: 6px 12px; display: flex; justify-content: space-between; font-size: 13px; }
+  .body { padding: 26px; }
+  .tabs { margin-bottom: 22px; }
+  .tabs button {
+    background: none; border: 1px solid #33ff66; color: #33ff66; padding: 6px 12px; cursor: pointer;
+    font-family: inherit; margin-right: 8px;
+  }
+  .tabs button.active { background: #33ff66; color: #000; }
+  .prompt { color: #33ff66; font-size: 14px; margin: 16px 0 4px; }
+  .prompt::before { content: "> "; }
+  input {
+    width: 100%; background: #000; border: 0; border-bottom: 1px dashed #33ff66; color: #33ff66;
+    padding: 8px 4px; font-family: inherit; font-size: 15px; outline: none;
+  }
+  input:focus { background: #031a07; }
+  .btn {
+    margin-top: 24px; background: transparent; color: #33ff66; border: 1px solid #33ff66;
+    padding: 10px 18px; cursor: pointer; font-family: inherit; font-size: 15px; width: 100%;
+  }
+  .btn:hover { background: #33ff66; color: #000; }
+  .note { font-size: 12px; margin-top: 16px; opacity: .7; }
+  .note a { color: #33ff66; }
+  [hidden] { display: none; }
+</style>
+</head>
+<body>
+  <div class="term">
+    <div class="bar"><span>auth.sh</span><span>[ _ ] [ x ]</span></div>
+    <div class="body">
+      <div class="tabs">
+        <button class="active" data-tab="signin">./login</button>
+        <button data-tab="signup">./register</button>
+      </div>
+
+      <form data-panel="signin">
+        <div class="prompt">username / email</div>
+        <input type="email" required autocomplete="username" />
+        <div class="prompt">password</div>
+        <input type="password" required autocomplete="current-password" />
+        <button class="btn" type="submit">[ ENTER ]</button>
+        <p class="note"><a href="#">forgot password?</a></p>
+      </form>
+
+      <form data-panel="signup" hidden>
+        <div class="prompt">new username</div>
+        <input type="text" required />
+        <div class="prompt">email</div>
+        <input type="email" required />
+        <div class="prompt">password (min 8)</div>
+        <input type="password" minlength="8" required />
+        <button class="btn" type="submit">[ CREATE ]</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const tabs = document.querySelectorAll('[data-tab]');
+    const panels = document.querySelectorAll('[data-panel]');
+    function show(t) {
+      tabs.forEach(b => b.classList.toggle('active', b.dataset.tab === t));
+      panels.forEach(p => p.hidden = p.dataset.panel !== t);
+    }
+    tabs.forEach(b => b.addEventListener('click', () => show(b.dataset.tab)));
+    document.querySelectorAll('form').forEach(f => f.addEventListener('submit', e => {
+      e.preventDefault(); alert('Demo only: connect this form to your backend.');
+    }));
+  </script>
+</body>
+</html>

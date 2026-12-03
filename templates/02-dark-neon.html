@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Dark Neon Auth</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    min-height: 100vh; display: flex; align-items: center; justify-content: center;
+    background: #0b0b14; font-family: "Segoe UI", system-ui, sans-serif; color: #e6e6ff;
+  }
+  .card {
+    width: 380px; padding: 40px 34px; background: #14142b; border-radius: 18px;
+    border: 1px solid #2a2a55; box-shadow: 0 0 40px rgba(0,255,234,.12);
+  }
+  .toggle { display: flex; gap: 8px; margin-bottom: 30px; }
+  .toggle button {
+    flex: 1; padding: 10px; background: transparent; color: #8b8bb8; border: 1px solid #2a2a55;
+    border-radius: 999px; cursor: pointer; font-weight: 600; letter-spacing: .5px; transition: .25s;
+  }
+  .toggle button.active {
+    color: #00ffea; border-color: #00ffea; box-shadow: 0 0 14px rgba(0,255,234,.5);
+  }
+  h2 { font-size: 24px; margin-bottom: 22px; text-shadow: 0 0 10px rgba(0,255,234,.4); }
+  .field { position: relative; margin-bottom: 18px; }
+  .field input {
+    width: 100%; padding: 14px 12px; background: #0b0b14; border: 1px solid #2a2a55;
+    border-radius: 10px; color: #e6e6ff; font-size: 14px; outline: none; transition: .25s;
+  }
+  .field input:focus { border-color: #ff3cac; box-shadow: 0 0 12px rgba(255,60,172,.4); }
+  .field label {
+    position: absolute; left: 12px; top: 50%; transform: translateY(-50%);
+    color: #7a7aa8; font-size: 14px; pointer-events: none; transition: .2s;
+    background: #14142b; padding: 0 4px;
+  }
+  .field input:focus + label,
+  .field input:not(:placeholder-shown) + label {
+    top: 0; font-size: 11px; color: #ff3cac;
+  }
+  .field input::placeholder { color: transparent; }
+  .link { font-size: 13px; color: #00ffea; text-decoration: none; display: inline-block; margin-bottom: 18px; }
+  .btn {
+    width: 100%; padding: 14px; border: 0; border-radius: 10px; cursor: pointer;
+    background: linear-gradient(90deg, #ff3cac, #784ba0, #2b86c5); color: #fff;
+    font-weight: 700; letter-spacing: 1px; text-transform: uppercase;
+    box-shadow: 0 0 20px rgba(255,60,172,.4);
+  }
+  .btn:hover { filter: brightness(1.15); }
+  [hidden] { display: none; }
+</style>
+</head>
+<body>
+  <div class="card">
+    <div class="toggle">
+      <button class="active" data-tab="signin">Sign In</button>
+      <button data-tab="signup">Sign Up</button>
+    </div>
+
+    <form data-panel="signin">
+      <h2>Access Portal</h2>
+      <div class="field"><input id="a1" type="email" placeholder=" " required /><label for="a1">Email</label></div>
+      <div class="field"><input id="a2" type="password" placeholder=" " required /><label for="a2">Password</label></div>
+      <a class="link" href="#">Forgot password?</a>
+      <button class="btn" type="submit">Sign In</button>
+    </form>
+
+    <form data-panel="signup" hidden>
+      <h2>New Operator</h2>
+      <div class="field"><input id="b1" type="text" placeholder=" " required /><label for="b1">Username</label></div>
+      <div class="field"><input id="b2" type="email" placeholder=" " required /><label for="b2">Email</label></div>
+      <div class="field"><input id="b3" type="password" placeholder=" " minlength="8" required /><label for="b3">Password</label></div>
+      <button class="btn" type="submit">Create Account</button>
+    </form>
+  </div>
+
+  <script>
+    const tabs = document.querySelectorAll('[data-tab]');
+    const panels = document.querySelectorAll('[data-panel]');
+    function show(t) {
+      tabs.forEach(b => b.classList.toggle('active', b.dataset.tab === t));
+      panels.forEach(p => p.hidden = p.dataset.panel !== t);
+    }
+    tabs.forEach(b => b.addEventListener('click', () => show(b.dataset.tab)));
+    document.querySelectorAll('form').forEach(f => f.addEventListener('submit', e => {
+      e.preventDefault(); alert('Demo only: connect this form to your backend.');
+    }));
+  </script>
+</body>
+</html>

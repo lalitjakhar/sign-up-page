@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Animated Gradient Auth</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    min-height: 100vh; display: flex; align-items: center; justify-content: center;
+    font-family: "Segoe UI", system-ui, sans-serif; color: #fff;
+    background: linear-gradient(-45deg, #ee7752, #e73c7e, #23a6d5, #23d5ab);
+    background-size: 400% 400%; animation: shift 14s ease infinite;
+  }
+  @keyframes shift { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+  .card {
+    width: 370px; padding: 42px 36px; border-radius: 20px; background: #fff; color: #222;
+    box-shadow: 0 20px 50px rgba(0,0,0,.25); animation: rise .6s ease both;
+  }
+  @keyframes rise { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: none; } }
+  h2 { font-size: 26px; margin-bottom: 4px; }
+  .sub { color: #777; font-size: 14px; margin-bottom: 26px; }
+  .group { position: relative; margin-bottom: 22px; }
+  .group input {
+    width: 100%; padding: 12px 0; border: 0; border-bottom: 2px solid #ddd; font-size: 15px;
+    background: transparent; outline: none; transition: border-color .3s;
+  }
+  .group label {
+    position: absolute; left: 0; top: 12px; color: #999; font-size: 15px; pointer-events: none; transition: .25s;
+  }
+  .group input:focus, .group input:valid:not(:placeholder-shown) { border-bottom-color: #e73c7e; }
+  .group input:focus + label, .group input:not(:placeholder-shown) + label {
+    top: -12px; font-size: 12px; color: #e73c7e;
+  }
+  .group input::placeholder { color: transparent; }
+  .btn {
+    width: 100%; padding: 14px; border: 0; border-radius: 30px; color: #fff; font-weight: 600;
+    background: linear-gradient(90deg, #ee7752, #e73c7e); cursor: pointer; font-size: 15px;
+    box-shadow: 0 8px 20px rgba(231,60,126,.35); transition: transform .2s;
+  }
+  .btn:hover { transform: translateY(-2px); }
+  .tabs { display: flex; justify-content: center; gap: 18px; margin-bottom: 24px; font-size: 14px; }
+  .tabs button { background: none; border: 0; color: #999; cursor: pointer; padding-bottom: 4px; font-size: 14px; }
+  .tabs button.active { color: #222; border-bottom: 2px solid #e73c7e; font-weight: 600; }
+  .meta { text-align: center; font-size: 13px; color: #777; margin-top: 18px; }
+  .meta a { color: #e73c7e; text-decoration: none; }
+  [hidden] { display: none; }
+</style>
+</head>
+<body>
+  <div class="card">
+    <div class="tabs">
+      <button class="active" data-tab="signin">Sign in</button>
+      <button data-tab="signup">Sign up</button>
+    </div>
+
+    <form data-panel="signin">
+      <h2>Hello again</h2>
+      <p class="sub">Enter your details to continue.</p>
+      <div class="group"><input id="g1" type="email" placeholder=" " required /><label for="g1">Email</label></div>
+      <div class="group"><input id="g2" type="password" placeholder=" " required /><label for="g2">Password</label></div>
+      <button class="btn" type="submit">Sign in</button>
+      <p class="meta"><a href="#">Forgot password?</a></p>
+    </form>
+
+    <form data-panel="signup" hidden>
+      <h2>Get started</h2>
+      <p class="sub">Create your free account.</p>
+      <div class="group"><input id="h1" type="text" placeholder=" " required /><label for="h1">Full name</label></div>
+      <div class="group"><input id="h2" type="email" placeholder=" " required /><label for="h2">Email</label></div>
+      <div class="group"><input id="h3" type="password" placeholder=" " minlength="8" required /><label for="h3">Password</label></div>
+      <button class="btn" type="submit">Create account</button>
+    </form>
+  </div>
+
+  <script>
+    const tabs = document.querySelectorAll('[data-tab]');
+    const panels = document.querySelectorAll('[data-panel]');
+    function show(t) {
+      tabs.forEach(b => b.classList.toggle('active', b.dataset.tab === t));
+      panels.forEach(p => p.hidden = p.dataset.panel !== t);
+    }
+    tabs.forEach(b => b.addEventListener('click', () => show(b.dataset.tab)));
+    document.querySelectorAll('form').forEach(f => f.addEventListener('submit', e => {
+      e.preventDefault(); alert('Demo only: connect this form to your backend.');
+    }));
+  </script>
+</body>
+</html>
