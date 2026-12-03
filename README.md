@@ -49,6 +49,3 @@ cd sign-up-page
 
 The forms are demo only. They prevent the default submit and show a message. Wire them to your authentication API before using them in production.
 
-## License
-
-Free to use for personal and commercial projects. Credit appreciated.
