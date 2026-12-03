@@ -104,9 +104,65 @@
   :focus-visible { outline: 3px solid rgba(79, 70, 229, .5); outline-offset: 2px; }
   @media (max-width: 440px) { .card { padding: 28px 22px; } }
   @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+  /* ---- Top navbar ---- */
+  body { padding-top: 84px; }
+  .topnav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
+    padding: 12px clamp(16px, 4vw, 40px); background: var(--card);
+    border-bottom: 1px solid var(--border); box-shadow: 0 4px 16px rgba(17, 24, 39, .06);
+  }
+  .topnav .brand-link { display: flex; align-items: center; gap: 10px; font-weight: 700; color: var(--text); text-decoration: none; margin-right: auto; }
+  .topnav .logo { width: 30px; height: 30px; }
+  .topnav nav { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
+  .topnav nav a {
+    color: var(--muted); text-decoration: none; font-size: 14px; font-weight: 600;
+    padding: 8px 12px; border-radius: 8px; transition: background .15s, color .15s;
+  }
+  .topnav nav a:hover, .topnav nav a[aria-current="true"] { color: var(--text); background: var(--field); }
+  .topnav nav a:focus-visible, .topnav select:focus-visible { outline: 3px solid var(--brand); outline-offset: 2px; }
+  .topnav label { font-size: 13px; color: var(--muted); font-weight: 600; }
+  .topnav select {
+    font: inherit; font-size: 14px; color: var(--text); background: var(--field);
+    border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; max-width: 230px;
+  }
+  @media (max-width: 560px) {
+    body { padding-top: 124px; }
+    .topnav { gap: 10px; }
+    .topnav .brand-link { margin-right: 0; width: 100%; }
+    .topnav nav { width: 100%; }
+    .topnav label { display: none; }
+    .topnav .switch { width: 100%; }
+    .topnav select { width: 100%; max-width: none; }
+  }
 </style>
 </head>
 <body>
+  <header class="topnav">
+    <a class="brand-link" href="#signin"><span class="logo" aria-hidden="true"></span><span>Your App</span></a>
+    <nav aria-label="Account">
+      <a href="#signin" data-nav-tab="signin">Sign in</a>
+      <a href="#signup" data-nav-tab="signup">Create account</a>
+      <a href="templates/" id="nav-hub">All templates</a>
+    </nav>
+    <div class="switch">
+      <label for="template-picker">Template</label>
+      <select id="template-picker" aria-label="Open a sign-in template">
+        <option value="">Choose a template…</option>
+        <option value="templates/01-glassmorphism.html">01 · Glassmorphism</option>
+        <option value="templates/02-dark-neon.html">02 · Dark Neon</option>
+        <option value="templates/03-minimal-light.html">03 · Minimal Light</option>
+        <option value="templates/04-split-screen.html">04 · Split Screen</option>
+        <option value="templates/05-brutalist.html">05 · Brutalist</option>
+        <option value="templates/06-neumorphism.html">06 · Neumorphism</option>
+        <option value="templates/07-animated-gradient.html">07 · Animated Gradient</option>
+        <option value="templates/08-terminal-retro.html">08 · Terminal Retro</option>
+        <option value="templates/09-modal-overlay.html">09 · Modal Overlay</option>
+        <option value="templates/10-wave-pastel.html">10 · Wave Pastel</option>
+      </select>
+    </div>
+  </header>
   <main class="card">
     <div class="brand"><span class="logo" aria-hidden="true"></span><span>Your App</span></div>
 
@@ -356,6 +412,14 @@
 
     // Initial tab from URL hash
     selectTab(location.hash === "#signup" ? "signup" : "signin");
+
+    // Keep the navbar and the tabs in sync with the URL hash.
+    window.addEventListener("hashchange", () => {
+      selectTab(location.hash === "#signup" ? "signup" : "signin");
+    });
+    document.getElementById("template-picker").addEventListener("change", (e) => {
+      if (e.target.value) location.href = e.target.value;
+    });
   </script>
 </body>
 </html>
